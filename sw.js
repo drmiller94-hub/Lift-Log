@@ -1,7 +1,7 @@
 // Lift Log offline shell, scoped to the directory where the worker is registered.
 const BASE=new URL(self.registration.scope);
 const PREFIX='liftlog-'+encodeURIComponent(BASE.pathname)+'-';
-const CACHE=PREFIX+'v9';
+const CACHE=PREFIX+'v9.1';
 const INDEX=new URL('index.html',BASE).href;
 const MANIFEST=new URL('manifest.json',BASE).href;
 const ASSETS=new Set([MANIFEST,...['icon-180.png','icon-192.png','icon-512.png'].map(name=>new URL(name,BASE).href)]);

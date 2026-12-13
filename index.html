@@ -58,6 +58,11 @@ small,.small,.hint{font-size:.81rem}
 .row.wrap-row{flex-wrap:wrap}
 .label{font-size:.69rem;font-weight:750;text-transform:uppercase;letter-spacing:.105em;line-height:1.3}
 #app{width:min(100%,var(--width));height:100vh;height:100dvh;max-height:var(--keyboard-height,100dvh);margin:auto;display:flex;flex-direction:column;background:var(--white);padding-top:env(safe-area-inset-top);box-shadow:0 0 40px #1a1a1520}
+/* The iPhone Home Screen viewport can size dynamic units differently from fixed edges. */
+.ios-home{background:var(--white);overflow:hidden;overscroll-behavior:none}
+.ios-home #app{position:fixed;inset:0;height:auto;max-height:var(--keyboard-height,none);margin:0 auto;box-shadow:none;padding-top:max(14px,env(safe-area-inset-top))}
+.ios-home #app::before{content:"";position:fixed;inset:0 0 auto;height:max(14px,env(safe-area-inset-top));background:var(--white);z-index:1;pointer-events:none}
+.ios-home #view .titlebar{padding-top:8px}
 #hdr{flex:none;padding:8px var(--pad) 13px}
 #view{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;min-height:0;padding:12px max(var(--pad),env(safe-area-inset-right)) 24px max(var(--pad),env(safe-area-inset-left))}
 #view:focus{outline:none}
@@ -306,6 +311,7 @@ textarea.field{min-height:48px;resize:vertical}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <script>
 'use strict';
+if(navigator.standalone===true)document.documentElement.classList.add('ios-home');
 /* ---------------- Programs ---------------- */
 function ex(key,name,sets,lo,hi,inc,note){return {key,name,sets,lo,hi,inc,note:note||''};}
 const PROGRAMS={
@@ -1485,7 +1491,7 @@ function viewData(){
     ${section('Import workouts')}<div class="card"><p class="small muted">Restore a Lift Log export. Differing versions appear in Recovery.</p>${cta('import','Choose file…','pale')}</div>
     ${section('Sample data')}<div class="card"><p class="small muted">${demos?demos+' sample workouts are loaded. They are excluded from sync and exports.':'Try History and Progress with optional sample workouts.'}</p>
     ${cta(demos?'cleardemo':'loaddemo',demos?'Remove sample workouts':'Load sample workouts','pale')}</div>
-    <div class="foot">${icon('dumbbell',19)} <b>Lift Log</b> · v9</div></div>`;
+    <div class="foot">${icon('dumbbell',19)} <b>Lift Log</b> · v9.1</div></div>`;
 }
 function compareWorkout(s){
   if(!s)return '<p>No readable cloud version is available for this ID.</p>';
